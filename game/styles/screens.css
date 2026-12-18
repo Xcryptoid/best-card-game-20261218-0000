@@ -1,0 +1,103 @@
+/* Title screen, win and loss overlays, and the help panel. */
+.title-screen {
+  height: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 26px 60px 18px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 18%, rgba(255, 176, 58, 0.16), transparent 55%);
+}
+.title-kicker {
+  font: 900 12px Verdana, sans-serif; letter-spacing: 2.4px; color: #7fe3ff;
+}
+.game-title {
+  margin: 4px 0 2px;
+  font: 900 84px/0.95 Georgia, 'Times New Roman', serif;
+  letter-spacing: 3px;
+  color: #ffe9b0;
+  text-shadow: 0 3px 0 #b83a12, 0 8px 34px rgba(255, 140, 40, 0.55);
+}
+.game-title span { color: #ffb03a; }
+.title-tagline {
+  max-width: 860px; margin: 8px 0 4px;
+  font-size: 16.5px; line-height: 1.45; color: #e6edff;
+}
+.title-tagline b { color: #ffb03a; }
+.title-cards { display: flex; justify-content: center; margin-top: 12px; }
+.title-card {
+  margin: 0 -9px;
+  transform: rotate(var(--tilt)) translateY(4px);
+  transition: transform 0.2s ease;
+}
+.title-card:hover { transform: rotate(0deg) translateY(-16px) scale(1.06); z-index: 5; }
+.title-guilds { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; justify-content: center; }
+.guild-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  border-radius: 20px; padding: 5px 14px;
+  font: 900 12.5px Verdana, sans-serif; color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+.guild-chip.guild-ember { background: #8f2410; }
+.guild-chip.guild-tide { background: #0b4a73; }
+.guild-chip.guild-thorn { background: #1c5c27; }
+.guild-chip.guild-gilt { background: #8a5c04; }
+.big-btn {
+  margin-top: 18px;
+  border: 3px solid #ffe98a;
+  background: linear-gradient(180deg, #f2792f, #c23c10);
+  color: #fff;
+  border-radius: 16px;
+  padding: 15px 34px;
+  font: 900 20px Verdana, sans-serif; letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 12px 34px rgba(232, 72, 46, 0.55);
+}
+.big-btn:hover { filter: brightness(1.15); transform: translateY(-2px); }
+.title-keys { margin-top: 11px; font-size: 12px; color: #a9bde8; letter-spacing: 0.5px; }
+.overlay {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: rgba(5, 8, 20, 0.62);
+  z-index: 30;
+}
+.overlay-end { background: rgba(5, 8, 20, 0.45); }
+.end-panel, .help-panel {
+  width: 760px;
+  max-height: 740px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(20, 28, 62, 0.97), rgba(10, 14, 34, 0.97));
+  border: 3px solid #ffb03a;
+  border-radius: 22px;
+  padding: 26px 44px 24px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 44px rgba(255, 176, 58, 0.35);
+}
+.overlay-lost .end-panel { border-color: #7fe3ff; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 44px rgba(127, 227, 255, 0.3); }
+.end-kicker { font: 900 13px Verdana, sans-serif; letter-spacing: 2.6px; color: #7fe3ff; }
+.end-title {
+  margin: 2px 0;
+  font: 900 92px/1 Georgia, serif; letter-spacing: 4px;
+  color: #ffe98a;
+  text-shadow: 0 3px 0 #b83a12, 0 10px 40px rgba(255, 176, 58, 0.65);
+}
+.overlay-lost .end-title { color: #bfe9ff; text-shadow: 0 3px 0 #0b3d5c, 0 10px 40px rgba(127, 227, 255, 0.5); }
+.end-sub { font-size: 16px; line-height: 1.45; color: #e6edff; margin: 6px 0 12px; }
+.end-scores {
+  display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+  font-size: 16px; color: #fdf3d8;
+}
+.end-scores span {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(255, 233, 138, 0.45);
+  border-radius: 16px; padding: 7px 16px;
+}
+.end-scores b { color: #ffe98a; font-size: 19px; }
+.end-survivors {
+  display: flex; justify-content: center; gap: 14px;
+  margin-top: 16px; min-height: 150px; align-items: flex-start;
+}
+.end-keys { font-size: 12px; color: #a9bde8; margin-top: 10px; }
+.help-panel { text-align: left; width: 720px; }
+.help-panel h2 { font: 900 30px Georgia, serif; color: #ffe9b0; margin: 0 0 12px; text-align: center; }
+.help-panel ul { font-size: 15px; line-height: 1.55; color: #e6edff; padding-left: 22px; }
+.help-panel li { margin-bottom: 9px; }
+.help-panel b { color: #ffb03a; }
+.help-panel .big-btn { display: block; margin: 16px auto 0; }
